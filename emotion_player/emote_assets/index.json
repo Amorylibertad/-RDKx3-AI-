@@ -1,0 +1,186 @@
+[
+  {
+    "name": "angry",
+    "file": "lottie/angry.json",
+    "category": "Negative Emotions",
+    "valence": -1,
+    "arousal": 1,
+    "description": "愤怒"
+  },
+  {
+    "name": "cry",
+    "file": "lottie/cry.json",
+    "category": "Negative Emotions",
+    "valence": -1,
+    "arousal": 1,
+    "description": "大哭"
+  },
+  {
+    "name": "sad",
+    "file": "lottie/sad.json",
+    "category": "Negative Emotions",
+    "valence": -1,
+    "arousal": -1,
+    "description": "悲伤"
+  },
+  {
+    "name": "sigh",
+    "file": "lottie/sigh.json",
+    "category": "Negative Emotions",
+    "valence": -1,
+    "arousal": -1,
+    "description": "叹气"
+  },
+  {
+    "name": "investigate",
+    "file": "lottie/investigate.json",
+    "category": "Neutral & Thinking",
+    "valence": 0,
+    "arousal": 0,
+    "description": "打量"
+  },
+  {
+    "name": "mute",
+    "file": "lottie/mute.json",
+    "category": "Neutral & Thinking",
+    "valence": 0,
+    "arousal": 0,
+    "description": "沉默"
+  },
+  {
+    "name": "ponder",
+    "file": "lottie/ponder.json",
+    "category": "Neutral & Thinking",
+    "valence": 0,
+    "arousal": 0,
+    "description": "思考"
+  },
+  {
+    "name": "question",
+    "file": "lottie/question.json",
+    "category": "Neutral & Thinking",
+    "valence": 0,
+    "arousal": 0,
+    "description": "疑惑"
+  },
+  {
+    "name": "static",
+    "file": "lottie/static.json",
+    "category": "Neutral & Thinking",
+    "valence": 0,
+    "arousal": -1,
+    "description": "静态"
+  },
+  {
+    "name": "asleep",
+    "file": "lottie/asleep.json",
+    "category": "Physical & Special States",
+    "valence": 0,
+    "arousal": -1,
+    "description": "睡着"
+  },
+  {
+    "name": "yawn",
+    "file": "lottie/yawn.json",
+    "category": "Physical & Special States",
+    "valence": 0,
+    "arousal": -1,
+    "description": "打哈欠"
+  },
+  {
+    "name": "smile",
+    "file": "lottie/smile.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 0,
+    "description": "微笑"
+  },
+  {
+    "name": "laugh",
+    "file": "lottie/laugh.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 1,
+    "description": "大笑"
+  },
+  {
+    "name": "leisure",
+    "file": "lottie/leisure.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": -1,
+    "description": "悠闲"
+  },
+  {
+    "name": "confident",
+    "file": "lottie/confident.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 0,
+    "description": "自信"
+  },
+  {
+    "name": "yummy",
+    "file": "lottie/yummy.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 0,
+    "description": "美味"
+  },
+  {
+    "name": "music",
+    "file": "lottie/music.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 0,
+    "description": "听音乐"
+  },
+  {
+    "name": "badminton",
+    "file": "lottie/badminton.json",
+    "category": "Positive Emotions",
+    "valence": 1,
+    "arousal": 1,
+    "description": "运动"
+  },
+  {
+    "name": "shy",
+    "file": "lottie/shy.json",
+    "category": "Social & Contextual Emotions",
+    "valence": 0,
+    "arousal": 0,
+    "description": "害羞"
+  },
+  {
+    "name": "mock",
+    "file": "lottie/mock.json",
+    "category": "Social & Contextual Emotions",
+    "valence": -1,
+    "arousal": 0,
+    "description": "嘲讽"
+  },
+  {
+    "name": "snigger",
+    "file": "lottie/snigger.json",
+    "category": "Social & Contextual Emotions",
+    "valence": -1,
+    "arousal": 0,
+    "description": "窃笑"
+  },
+  {
+    "name": "panic",
+    "file": "lottie/panic.json",
+    "category": "Surprise & Reactions",
+    "valence": -1,
+    "arousal": 1,
+    "description": "惊慌"
+  },
+  {
+    "name": "shocked",
+    "file": "lottie/shocked.json",
+    "category": "Surprise & Reactions",
+    "valence": 0,
+    "arousal": 1,
+    "description": "震惊"
+  }
+]

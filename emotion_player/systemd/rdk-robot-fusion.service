@@ -1,0 +1,20 @@
+[Unit]
+Description=RDK Robot Fusion Pipeline with Proactive Care
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment=PYTHONUNBUFFERED=1
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/0
+WorkingDirectory=/home/sunrise/emotion_player
+ExecStart=/usr/bin/python3 robot_fusion_pipeline.py --fullscreen
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
