@@ -1,0 +1,15 @@
+[Unit]
+Description=RDK Care LAN Gateway Web UI
+Wants=network-online.target
+After=network-online.target rdk-robot-fusion.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sunrise/rdk-care-lan-gateway
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/sunrise/rdk-care-lan-gateway/server.py --host 0.0.0.0 --port 4180 --device-id rdk-x5-living-room --state-file /tmp/rdk_robot_state.json --proactive-file /tmp/rdk_proactive_events.jsonl --control-file /tmp/rdk_lan_screen_command.json --camera-port 8090 --web-dir /home/sunrise/rdk-care-cloud-web
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
