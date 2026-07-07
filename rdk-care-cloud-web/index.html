@@ -1,0 +1,375 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10211c">
+  <meta name="description" content="RDK X3 / RDK 系列兼容 情感关怀机器人云端看护台">
+  <title>暖伴 · 机器人看护台</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="暖伴首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eye"></span>
+          <span class="brand-eye"></span>
+        </span>
+        <span>
+          <strong>暖伴</strong>
+          <small>RDK CARE CLOUD</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">⌂</span><span>看护概览</span>
+        </button>
+        <button class="nav-item" data-view="events">
+          <span class="nav-icon">♡</span><span>关怀事件</span>
+          <span class="nav-badge" id="unread-badge">2</span>
+        </button>
+        <button class="nav-item" data-view="live">
+          <span class="nav-icon">◉</span><span>实时查看</span>
+        </button>
+        <button class="nav-item" data-view="controls">
+          <span class="nav-icon">⌘</span><span>机器人控制</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span><span>设备与隐私</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mini-device">
+          <span class="device-avatar">R5</span>
+          <span><strong>客厅机器人</strong><small id="sidebar-device-status">云端在线</small></span>
+          <span class="status-dot online"></span>
+        </div>
+        <button class="quiet-button" id="collapse-button" title="收起侧边栏">‹</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">家庭看护空间</p>
+          <h1 id="page-title">看护概览</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-pill" id="mode-pill"><i></i>演示数据</span>
+          <button class="icon-button notification-button" id="notification-button" aria-label="通知">
+            <span>♢</span><i></i>
+          </button>
+          <button class="profile-button" aria-label="用户菜单">
+            <span>HP</span>
+            <span class="profile-copy"><strong>守护者</strong><small>家庭管理员</small></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-kicker"><i></i>机器人正在守护中</span>
+            <h2><span id="greeting">上午好</span>，家里一切平稳</h2>
+            <p>最近一次可靠视觉更新在 <strong id="last-update">刚刚</strong>，当前没有需要立即处理的事件。</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-go="live">按需查看现场</button>
+              <button class="secondary-button" data-go="events">查看关怀记录</button>
+            </div>
+          </div>
+          <div class="robot-orbit" aria-label="机器人屏幕当前显示微笑">
+            <span class="orbit-ring ring-one"></span>
+            <span class="orbit-ring ring-two"></span>
+            <div class="robot-face" id="robot-face">
+              <span class="face-glow"></span>
+              <span class="face-eye left"></span>
+              <span class="face-eye right"></span>
+              <span class="face-mouth"></span>
+            </div>
+            <span class="orbit-chip chip-a">情绪稳定</span>
+            <span class="orbit-chip chip-b">语音待机</span>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon mint">☺</span><span class="fresh-label">3 秒前</span></div>
+            <p>当前表情</p>
+            <h3 id="emotion-value">平静</h3>
+            <div class="confidence-row"><span>置信度</span><strong id="emotion-confidence">86%</strong></div>
+            <div class="progress"><i id="emotion-progress" style="width:86%"></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon sky">♙</span><span class="fresh-label">2 秒前</span></div>
+            <p>动作姿态</p>
+            <h3 id="action-value">坐姿</h3>
+            <div class="confidence-row"><span>置信度</span><strong id="action-confidence">91%</strong></div>
+            <div class="progress sky-progress"><i id="action-progress" style="width:91%"></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon peach">♡</span><span class="safe-tag">正常</span></div>
+            <p>主动关怀</p>
+            <h3>温和模式</h3>
+            <span class="metric-note">防重复触发已开启</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-icon violet">⌁</span><span class="status-dot online"></span></div>
+            <p>云端连接</p>
+            <h3 id="cloud-value">在线</h3>
+            <span class="metric-note" id="cloud-note">延迟 42 ms · MQTT/TLS</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel care-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">CARE PULSE</p><h3>今日关怀脉搏</h3></div>
+              <button class="text-button" data-go="events">全部记录 →</button>
+            </div>
+            <div class="pulse-summary">
+              <div><strong>6</strong><span>有效互动</span></div>
+              <div><strong>2</strong><span>主动关怀</span></div>
+              <div><strong>0</strong><span>紧急事件</span></div>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-labels"><span>高</span><span>中</span><span>低</span></div>
+              <svg class="pulse-chart" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="今日情绪趋势平稳">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#59b88f" stop-opacity=".28"/>
+                    <stop offset="100%" stop-color="#59b88f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="grid-lines"><line x1="0" y1="28" x2="640" y2="28"/><line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="152" x2="640" y2="152"/></g>
+                <path class="area-path" d="M0,120 C55,112 70,76 124,84 S205,130 258,103 S350,48 409,70 S493,118 548,88 S612,60 640,68 L640,180 L0,180 Z"/>
+                <path class="line-path" d="M0,120 C55,112 70,76 124,84 S205,130 258,103 S350,48 409,70 S493,118 548,88 S612,60 640,68"/>
+                <g class="chart-dots"><circle cx="124" cy="84" r="5"/><circle cx="409" cy="70" r="5"/><circle cx="640" cy="68" r="5"/></g>
+              </svg>
+              <div class="chart-times"><span>08:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>现在</span></div>
+            </div>
+          </article>
+
+          <article class="panel timeline-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">RECENT</p><h3>最近动态</h3></div>
+              <span class="live-label"><i></i>实时</span>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-icon mint">☺</span>
+                <div><strong>检测到愉快表情</strong><p>机器人用微笑回应</p></div>
+                <time>10:32</time>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-icon sky">◌</span>
+                <div><strong>完成一次语音交流</strong><p>持续 1 分 24 秒</p></div>
+                <time>09:48</time>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-icon peach">♡</span>
+                <div><strong>主动问候</strong><p>长时间安静，温和确认状态</p></div>
+                <time>08:21</time>
+              </div>
+              <div class="timeline-item muted">
+                <span class="timeline-icon neutral">✓</span>
+                <div><strong>设备自检完成</strong><p>视觉、语音和云端连接正常</p></div>
+                <time>07:58</time>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel quick-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">QUICK ACTIONS</p><h3>快捷操作</h3></div>
+            <span class="subtle-copy">所有远程命令都需要机器人回执</span>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-action" data-command="screen_smile"><span class="quick-icon">☺</span><span><strong>让它笑一笑</strong><small>短暂播放微笑动画</small></span><b>›</b></button>
+            <button class="quick-action" data-command="xiaozhi_wake"><span class="quick-icon">◌</span><span><strong>唤醒小智</strong><small>开启一次语音倾听</small></span><b>›</b></button>
+            <button class="quick-action" data-command="privacy_mode"><span class="quick-icon">◐</span><span><strong>隐私模式</strong><small>暂停摄像头感知</small></span><b>›</b></button>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-events">
+        <div class="section-intro">
+          <div><p class="eyebrow">CARE EVENTS</p><h2>关怀事件</h2><p>重要事件可靠上报，并由家人明确确认。</p></div>
+          <div class="filter-pills" role="group" aria-label="事件筛选">
+            <button class="filter-pill active" data-filter="all">全部</button>
+            <button class="filter-pill" data-filter="pending">待确认</button>
+            <button class="filter-pill" data-filter="resolved">已处理</button>
+          </div>
+        </div>
+        <div class="event-layout">
+          <div class="event-list" id="event-list"></div>
+          <aside class="event-summary">
+            <span class="summary-mark">♡</span>
+            <h3>本周状态平稳</h3>
+            <p>未出现高风险事件。机器人完成了 9 次自然互动和 3 次主动关怀。</p>
+            <div class="summary-stat"><span>平均响应</span><strong>1分 18秒</strong></div>
+            <div class="summary-stat"><span>家人确认率</span><strong>100%</strong></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-live">
+        <div class="section-intro">
+          <div><p class="eyebrow">LIVE VIEW</p><h2>按需实时查看</h2><p>视频默认关闭，只有你主动开启时才建立临时连接。</p></div>
+          <span class="privacy-badge">◐ 隐私优先</span>
+        </div>
+        <div class="live-grid">
+          <article class="live-stage">
+            <div class="camera-placeholder" id="camera-placeholder">
+              <div class="camera-art"><span></span><i></i></div>
+              <h3>实时画面尚未开启</h3>
+              <p>画面仅在当前局域网按需传输，不上传云端，也不会自动录制。</p>
+              <button class="primary-button" id="start-live-button">开启实时查看</button>
+            </div>
+            <img class="live-camera" id="live-camera" alt="RDK 摄像头实时画面" hidden>
+            <div class="video-toolbar">
+              <span id="camera-stream-status"><i class="status-dot offline"></i>实时画面未开启</span>
+              <div><button class="icon-button" id="stop-live-button" disabled aria-label="停止实时查看">■</button><button class="icon-button" id="fullscreen-live-button" disabled aria-label="全屏">⛶</button></div>
+            </div>
+          </article>
+          <aside class="panel live-side">
+            <p class="eyebrow">LIVE STATUS</p>
+            <h3>现场状态</h3>
+            <div class="status-list">
+              <div><span>人物状态</span><strong id="live-action">等待数据</strong></div>
+              <div><span>当前表情</span><strong id="live-emotion">等待数据</strong></div>
+              <div><span>环境光线</span><strong class="good" id="live-light">等待数据</strong></div>
+              <div><span>音频监听</span><strong>未开启</strong></div>
+            </div>
+            <div class="privacy-note"><strong>隐私说明</strong><p>实时查看不会自动录制。摔倒事件截图也需要用户单独授权。</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-controls">
+        <div class="section-intro">
+          <div><p class="eyebrow">ROBOT CONTROL</p><h2>机器人控制</h2><p>远程命令带唯一编号、有效期和执行回执。</p></div>
+          <span class="connection-chip"><i></i>设备在线</span>
+        </div>
+        <div class="control-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">DISPLAY</p><h3>屏幕表情</h3></div><span class="subtle-copy" id="current-screen-emote">当前：自动</span></div>
+            <div class="emote-grid">
+              <button class="emote-option" data-emote="angry"><span>!</span><small>愤怒</small></button>
+              <button class="emote-option" data-emote="cry"><span>〰</span><small>大哭</small></button>
+              <button class="emote-option" data-emote="sad"><span>♡</span><small>悲伤</small></button>
+              <button class="emote-option" data-emote="sigh"><span>…</span><small>叹气</small></button>
+              <button class="emote-option" data-emote="investigate"><span>◇</span><small>打量</small></button>
+              <button class="emote-option" data-emote="mute"><span>×</span><small>沉默</small></button>
+              <button class="emote-option" data-emote="ponder"><span>•</span><small>思考</small></button>
+              <button class="emote-option" data-emote="question"><span>?</span><small>疑惑</small></button>
+              <button class="emote-option" data-emote="static"><span>—</span><small>待机</small></button>
+              <button class="emote-option" data-emote="asleep"><span>z</span><small>睡着</small></button>
+              <button class="emote-option" data-emote="yawn"><span>○</span><small>哈欠</small></button>
+              <button class="emote-option active" data-emote="smile"><span>☺</span><small>微笑</small></button>
+              <button class="emote-option" data-emote="laugh"><span>◡</span><small>大笑</small></button>
+              <button class="emote-option" data-emote="leisure"><span>~</span><small>悠闲</small></button>
+              <button class="emote-option" data-emote="confident"><span>◆</span><small>自信</small></button>
+              <button class="emote-option" data-emote="yummy"><span>▽</span><small>美味</small></button>
+              <button class="emote-option" data-emote="music"><span>♪</span><small>音乐</small></button>
+              <button class="emote-option" data-emote="badminton"><span>↗</span><small>运动</small></button>
+              <button class="emote-option" data-emote="shy"><span>⊂</span><small>害羞</small></button>
+              <button class="emote-option" data-emote="mock"><span>¬</span><small>嘲讽</small></button>
+              <button class="emote-option" data-emote="snigger"><span>⌒</span><small>窃笑</small></button>
+              <button class="emote-option" data-emote="panic"><span>!!</span><small>惊慌</small></button>
+              <button class="emote-option" data-emote="shocked"><span>*</span><small>震惊</small></button>
+              <button class="emote-option" data-emote="auto"><span>↻</span><small>自动</small></button>
+            </div>
+            <div class="duration-row">
+              <label for="emote-duration">保持时长</label>
+              <select id="emote-duration"><option value="8">8 秒</option><option value="30">30 秒</option><option value="60">1 分钟</option></select>
+              <button class="primary-button compact" id="apply-emote">发送命令</button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">CARE POLICY</p><h3>主动关怀策略</h3></div></div>
+            <div class="toggle-list">
+              <label><span><strong>摔倒关怀</strong><small>疑似摔倒时立即询问</small></span><input type="checkbox" checked><i></i></label>
+              <label><span><strong>负面情绪关怀</strong><small>持续稳定后再触发</small></span><input type="checkbox" checked><i></i></label>
+              <label><span><strong>长时间安静问候</strong><small>仅检测到人在场时</small></span><input type="checkbox" checked><i></i></label>
+            </div>
+          </article>
+          <article class="panel demo-card">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">FIRST ROUND DEMO</p>
+                <h3>初赛演示模式</h3>
+              </div>
+              <span class="subtle-copy">视频拍摄兜底</span>
+            </div>
+            <p class="demo-hint">一键模拟识别结果，复用真实融合流水线、屏幕表情、关怀事件和小智联动。</p>
+            <div class="demo-grid">
+              <button class="demo-option" data-demo-event="angry"><span>!</span><small>模拟愤怒</small></button>
+              <button class="demo-option" data-demo-event="happy"><span>☺</span><small>模拟高兴</small></button>
+              <button class="demo-option" data-demo-event="sad"><span>♡</span><small>模拟悲伤</small></button>
+              <button class="demo-option" data-demo-event="surprised"><span>*</span><small>模拟惊讶</small></button>
+              <button class="demo-option" data-demo-event="neutral"><span>—</span><small>模拟平静</small></button>
+              <button class="demo-option" data-demo-event="standing"><span>│</span><small>模拟站立</small></button>
+              <button class="demo-option" data-demo-event="sitting"><span>▁</span><small>模拟坐着</small></button>
+              <button class="demo-option danger" data-demo-event="falling"><span>!</span><small>模拟摔倒</small></button>
+              <button class="demo-option" data-demo-event="touching_head"><span>?</span><small>模拟摸头</small></button>
+              <button class="demo-option" data-demo-event="hugging"><span>⊂</span><small>模拟拥抱</small></button>
+              <button class="demo-option" data-demo-event="waving"><span>👋</span><small>模拟挥手</small></button>
+              <button class="demo-option" data-demo-event="auto"><span>↻</span><small>恢复自动</small></button>
+            </div>
+          </article>
+
+          <article class="panel future-card">
+            <div class="future-illustration"><span>ESP</span><i></i><i></i></div>
+            <div><span class="future-tag">待接入硬件</span><h3>ESP32 智能小车</h3><p>通信方式、命令协议与传感器尚未确认，因此网页端暂不提供移动、避障、循迹或机械臂控制。</p></div>
+            <button class="secondary-button" disabled>等待硬件协议</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-intro">
+          <div><p class="eyebrow">DEVICE & PRIVACY</p><h2>设备与隐私</h2><p>配置云端连接、数据保留和家庭成员权限。</p></div>
+        </div>
+        <div class="settings-grid">
+          <form class="panel settings-form" id="cloud-settings-form">
+            <div class="panel-heading"><div><p class="eyebrow">CLOUD CONNECTION</p><h3>云端接口</h3></div><span class="form-status" id="form-status">演示模式</span></div>
+            <label>设备 ID<input id="device-id" name="deviceId" value="rdk-x5-living-room" autocomplete="off"></label>
+            <label>REST API 地址<input id="api-base" name="apiBase" value="https://api.example.com/api/v1" autocomplete="url"></label>
+            <label>WebSocket 地址<input id="ws-url" name="wsUrl" value="wss://api.example.com/ws/devices" autocomplete="url"></label>
+            <label>访问令牌（公网云端必填）<input id="admin-token" name="adminToken" type="password" placeholder="局域网网关可留空" autocomplete="off"></label>
+            <label class="demo-toggle"><span><strong>使用演示数据</strong><small>关闭后才会尝试连接真实云端</small></span><input id="demo-mode" type="checkbox" checked><i></i></label>
+            <button class="primary-button" type="submit">保存连接配置</button>
+          </form>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">PRIVACY</p><h3>隐私与保留</h3></div></div>
+            <div class="settings-options">
+              <label><span><strong>允许事件截图</strong><small>仅在高风险事件发生时</small></span><input type="checkbox"><i></i></label>
+              <label><span><strong>保存事件历史</strong><small>保留 30 天后自动删除</small></span><input type="checkbox" checked><i></i></label>
+              <label><span><strong>允许手机通知</strong><small>摔倒和设备离线时提醒</small></span><input type="checkbox" checked><i></i></label>
+            </div>
+            <div class="security-callout"><span>◇</span><div><strong>密钥不应写入网页</strong><p>设备证书与云端密钥只保存在 RDK 和服务端；浏览器仅持有短期用户令牌。</p></div></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="active" data-view="overview"><span>⌂</span><small>概览</small></button>
+    <button data-view="events"><span>♡</span><small>事件</small></button>
+    <button data-view="live"><span>◉</span><small>查看</small></button>
+    <button data-view="controls"><span>⌘</span><small>控制</small></button>
+    <button data-view="settings"><span>⚙</span><small>设置</small></button>
+  </nav>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="./app.js?v=8" defer></script>
+</body>
+</html>

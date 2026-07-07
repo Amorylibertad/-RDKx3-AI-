@@ -1,0 +1,19 @@
+{
+  "name": "暖伴 · RDK 情感关怀看护台",
+  "short_name": "暖伴",
+  "description": "RDK X3 / RDK 系列兼容 情感关怀机器人云端看护与事件管理",
+  "lang": "zh-CN",
+  "start_url": "./index.html#overview",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f1",
+  "theme_color": "#10211c",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
