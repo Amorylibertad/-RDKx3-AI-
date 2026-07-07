@@ -1,0 +1,21 @@
+[Unit]
+Description=RDK Robot Fusion MCP Server
+After=network.target rdk-robot-fusion.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment=PYTHONUNBUFFERED=1
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/0
+WorkingDirectory=/home/sunrise/emotion_player
+EnvironmentFile=/home/sunrise/emotion_player/robot_fusion.env
+ExecStart=/usr/bin/python3 robot_mcp_server.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
